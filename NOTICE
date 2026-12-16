@@ -1,0 +1,14 @@
+Qwen3-VL-Embedding-2B
+=====================
+
+The model weights mirrored by this repository are the unmodified files from
+Qwen/Qwen3-VL-Embedding-2B, provided by the Qwen team at Alibaba Group.
+
+Upstream: https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B
+Pinned revision: 9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda
+License: Apache License 2.0 (see LICENSE)
+
+This repository is an independent distribution mirror for TraceFS. It is not
+affiliated with or endorsed by the Qwen team or Alibaba Group. Only the 11
+inference files listed in manifest.json are mirrored; no model source code is
+included or executed during download.
