@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "TraceFS visual runtime (Windows x64, CPU)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "platform": "win-amd64",
   "release": {
     "repository": "Eric-huang799/TraceFS-models",
@@ -9,10 +9,10 @@
     "base_url": "https://github.com/Eric-huang799/TraceFS-models/releases/download/v1.0.0"
   },
   "archive": {
-    "name": "tracefs-visual-runtime-win64-cpu-v1.0.0.zip",
-    "size": 154843482,
-    "sha256": "cdd34fd6388fefde993c9d0817ec5fa4298321893c51a9044af707e97afea128",
-    "unpacked_bytes": 542777950,
+    "name": "tracefs-visual-runtime-win64-cpu-v1.0.1.zip",
+    "size": 154843549,
+    "sha256": "a07e504af03c45acb2fd6e51ad3dde07493aa000f0bea18de301ce65ed25c650",
+    "unpacked_bytes": 542777937,
     "unpacked_files": 7453
   },
   "layout": {
@@ -41,15 +41,27 @@
     "fsspec": "2026.9.0",
     "requests": "2.34.2"
   },
+  "changelog": {
+    "1.0.1": "Disabled site/user-site loading in the embedded Python so host-level user site-packages cannot leak into the runtime. Fixes failures on machines that have incompatible per-user Python packages.",
+    "1.0.0": "Initial runtime upload (superseded)."
+  },
   "verified": {
     "os": "Windows 11 x64",
     "device": "cpu",
     "model": "Qwen3-VL-Embedding-2B (revision 9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda)",
     "vector_dim": 2048,
-    "load_seconds": 10.7,
-    "image_encode_seconds": 0.76,
-    "text_encode_seconds": 0.18,
-    "notes": "Measured from an extracted copy of this ZIP with the model on the same machine; timings are indicative only."
+    "checks": [
+      "Imported torch/transformers/torchvision/numpy/PIL from an extracted copy with no system Python on PATH.",
+      "Confirmed no host user site-packages path is added to sys.path.",
+      "visual_worker built an index for 3 synthetic images (3 encoded, 0 skipped) and returned correct text-query and reference-image rankings.",
+      "Agent Skill scripts/run.py setup --gallery and images (text + reference) succeeded with the portable runtime and a temporary LOCALAPPDATA.",
+      "download.py --runtime-only fetched the release ZIP, verified SHA-256, extracted it and the runtime import check passed."
+    ],
+    "worker_build_seconds": 38.06,
+    "warm_text_query_seconds": [1.21, 0.81],
+    "reference_query_seconds": 0.2,
+    "skill_images_cold_seconds": 16.2,
+    "notes": "Measured on the build machine with the 4.27 GB model on local disk; timings are indicative only."
   },
   "notes": [
     "No conda, pip, or system Python is needed at runtime. The ZIP contains an embedded CPython and all packages.",

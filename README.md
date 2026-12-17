@@ -6,7 +6,7 @@ Prebuilt **Qwen3-VL-Embedding-2B** weights and an optional **portable visual run
 - Pinned revision: `9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda`
 - License: Apache License 2.0 (see [LICENSE](LICENSE) and [MODEL_CARD.md](MODEL_CARD.md))
 - Model contents: 11 upstream inference files, **4,271,028,116 bytes** (4.27 GB)
-- Runtime: embedded CPython 3.12.7 + CPU PyTorch/Transformers, **154,843,482 bytes** compressed, **542,777,950 bytes** unpacked; no conda, pip or system Python required
+- Runtime: embedded CPython 3.12.7 + CPU PyTorch/Transformers, **154,843,549 bytes** compressed, **542,777,937 bytes** unpacked; no conda, pip or system Python required
 
 ## Download
 
@@ -44,7 +44,7 @@ The script requires only the Python 3.12 standard library. It resumes interrupte
 
 ## Portable visual runtime
 
-`tracefs-visual-runtime-win64-cpu-v1.0.0.zip` contains an embedded Python 3.12.7 and all packages needed by `tracefs/visual_worker.py` (CPU-only `torch 2.11.0+cpu`, `torchvision 0.26.0+cpu`, `transformers 4.57.6`, `numpy`, `Pillow`, and their dependencies). It needs **no conda, pip, or system Python** at runtime.
+`tracefs-visual-runtime-win64-cpu-v1.0.1.zip` contains an embedded Python 3.12.7 and all packages needed by `tracefs/visual_worker.py` (CPU-only `torch 2.11.0+cpu`, `torchvision 0.26.0+cpu`, `transformers 4.57.6`, `numpy`, `Pillow`, and their dependencies). It needs **no conda, pip, or system Python** at runtime. The embedded Python's `._pth` does not import `site`, so host-level user site-packages can never leak into the runtime.
 
 After extraction, the runtime directory contains:
 
@@ -54,7 +54,7 @@ python\python.exe
 python\Lib\site-packages\...
 ```
 
-Set `TRACEFS_VISUAL_PYTHON` to `<extract-dir>\python\python.exe`, or make the next TraceFS version discover that path automatically. The runtime was verified on this release by loading Qwen3-VL-Embedding-2B and encoding an image and a text query on CPU (2048-d vectors; about 10.7 s model load, 0.76 s image encode, 0.18 s text encode on the build machine).
+Set `TRACEFS_VISUAL_PYTHON` to `<extract-dir>\python\python.exe`, or make the next TraceFS version discover that path automatically. The runtime was verified end-to-end on this release: an extracted copy built an index for 3 synthetic images through `visual_worker` and returned the correct text and reference-image rankings; the Agent Skill's `setup --gallery` and `images` (text + reference) also succeeded with a temporary `LOCALAPPDATA`. On the build machine (CPU, 4.27 GB model on local disk): about 10.7 s model load, 0.76 s image encode, 0.18 s text encode, 1.21/0.81 s warm text-query round trips, 16.2 s cold `images` query including model load.
 
 `runtime-manifest.json` carries the archive name/size/SHA-256, layout, package versions and the release base URL. The runtime is CPU-only (works without a GPU, slower than CUDA); it does not include the model weights, which are the separate `manifest.json` download.
 
