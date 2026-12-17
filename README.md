@@ -54,7 +54,7 @@ python\python.exe
 python\Lib\site-packages\...
 ```
 
-Set `TRACEFS_VISUAL_PYTHON` to `<extract-dir>\python\python.exe`, or make the next TraceFS version discover that path automatically. The runtime was verified end-to-end on this release: an extracted copy built an index for 3 synthetic images through `visual_worker` and returned the correct text and reference-image rankings; the Agent Skill's `setup --gallery` and `images` (text + reference) also succeeded with a temporary `LOCALAPPDATA`. On the build machine (CPU, 4.27 GB model on local disk): about 10.7 s model load, 0.76 s image encode, 0.18 s text encode, 1.21/0.81 s warm text-query round trips, 16.2 s cold `images` query including model load.
+TraceFS 1.1.1 detects an extracted runtime and the matching model automatically through its 「下载并配置」 prompt, so you can also let the app prepare and save this environment. To wire it in manually, set `TRACEFS_VISUAL_PYTHON` to `<extract-dir>\python\python.exe`. The runtime was verified end-to-end on this release: an extracted copy built an index for 3 test images through `visual_worker` and returned the correct text and reference-image rankings; the Agent Skill's `setup --gallery` and `images` (text + reference) also succeeded with a temporary `LOCALAPPDATA`. On the build machine (CPU, 4.27 GB model on local disk): about 10.7 s model load, 0.76 s image encode, 0.18 s text encode, 1.21/0.81 s warm text-query round trips, 16.2 s cold `images` query including model load.
 
 `runtime-manifest.json` carries the archive name/size/SHA-256, layout, package versions and the release base URL. The runtime is CPU-only (works without a GPU, slower than CUDA); it does not include the model weights, which are the separate `manifest.json` download.
 
@@ -72,7 +72,7 @@ GitHub rejects files over 100 MiB in ordinary commits, caps each release asset a
 1. Check for `models/Qwen3-VL-Embedding-2B/model.safetensors`.
 2. If missing, prompt the user, then download the assets listed in `manifest.json` and verify SHA-256.
 3. Put the 11 files in `models/Qwen3-VL-Embedding-2B/`; remove the temporary `*.part00N` files after concatenation.
-4. On machines without a usable Python environment, also download/extract the runtime from `runtime-manifest.json` and use `<runtime-dir>/python/python.exe` as `TRACEFS_VISUAL_PYTHON` (or add automatic discovery in the next TraceFS version).
+4. On machines without a usable Python environment, also download/extract the runtime from `runtime-manifest.json`; TraceFS 1.1.1 can discover the extracted runtime automatically. When wiring the Python layer manually, use `<runtime-dir>/python/python.exe` as `TRACEFS_VISUAL_PYTHON`.
 5. Continue with the existing TraceFS setup (`setup --models ...` for the Agent Skill, or place the folder next to `TraceFS.exe`).
 
 The manifests and license files are also mirrored in the repository root so the release tag is self-describing.
