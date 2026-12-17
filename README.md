@@ -1,29 +1,62 @@
 # TraceFS-models
 
-Prebuilt **Qwen3-VL-Embedding-2B** weights for [TraceFS](https://github.com/Eric-huang799/TraceFS) visual search, so TraceFS users do not have to download the weights from Hugging Face by hand.
+Prebuilt **Qwen3-VL-Embedding-2B** weights and an optional **portable visual runtime** for [TraceFS](https://github.com/Eric-huang799/TraceFS) visual search, so TraceFS users do not have to download weights from Hugging Face or install conda/Python by hand.
 
 - Upstream: [Qwen/Qwen3-VL-Embedding-2B](https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B)
 - Pinned revision: `9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda`
 - License: Apache License 2.0 (see [LICENSE](LICENSE) and [MODEL_CARD.md](MODEL_CARD.md))
-- Contents: 11 upstream inference files, **4,271,028,116 bytes** (4.27 GB)
+- Model contents: 11 upstream inference files, **4,271,028,116 bytes** (4.27 GB)
+- Runtime: embedded CPython 3.12.7 + CPU PyTorch/Transformers, **154,843,482 bytes** compressed, **542,777,950 bytes** unpacked; no conda, pip or system Python required
 
 ## Download
+
+Model only:
 
 ```powershell
 python download.py --out "C:\path\to\TraceFS\models\Qwen3-VL-Embedding-2B"
 ```
 
-Options:
+Model + portable runtime (for machines without conda/Python):
+
+```powershell
+python download.py `
+  --out "C:\path\to\TraceFS\models\Qwen3-VL-Embedding-2B" `
+  --runtime-dir "C:\path\to\TraceFS\runtime\visual-py312"
+```
+
+Runtime only:
+
+```powershell
+python download.py --runtime-only --runtime-dir "C:\path\to\TraceFS\runtime\visual-py312"
+```
+
+Other options:
 
 ```powershell
 # 只校验已有目录，不下载
-python download.py --check-only --out "C:\path\to\TraceFS\models\Qwen3-VL-Embedding-2B"
+python download.py --check-only --out "C:\path\to\TraceFS\models\Qwen3-VL-Embedding-2B" --runtime-dir "C:\path\to\TraceFS\runtime\visual-py312"
 
 # 使用镜像/自建地址覆盖 release 下载前缀
 python download.py --base-url https://github.com/Eric-huang799/TraceFS-models/releases/download/v1.0.0
 ```
 
 The script requires only the Python 3.12 standard library. It resumes interrupted downloads, verifies every part and every final file by SHA-256, and can be re-run at any time.
+
+## Portable visual runtime
+
+`tracefs-visual-runtime-win64-cpu-v1.0.0.zip` contains an embedded Python 3.12.7 and all packages needed by `tracefs/visual_worker.py` (CPU-only `torch 2.11.0+cpu`, `torchvision 0.26.0+cpu`, `transformers 4.57.6`, `numpy`, `Pillow`, and their dependencies). It needs **no conda, pip, or system Python** at runtime.
+
+After extraction, the runtime directory contains:
+
+```text
+runtime.json
+python\python.exe
+python\Lib\site-packages\...
+```
+
+Set `TRACEFS_VISUAL_PYTHON` to `<extract-dir>\python\python.exe`, or make the next TraceFS version discover that path automatically. The runtime was verified on this release by loading Qwen3-VL-Embedding-2B and encoding an image and a text query on CPU (2048-d vectors; about 10.7 s model load, 0.76 s image encode, 0.18 s text encode on the build machine).
+
+`runtime-manifest.json` carries the archive name/size/SHA-256, layout, package versions and the release base URL. The runtime is CPU-only (works without a GPU, slower than CUDA); it does not include the model weights, which are the separate `manifest.json` download.
 
 ## Why the weights are not in the Git tree
 
@@ -39,6 +72,7 @@ GitHub rejects files over 100 MiB in ordinary commits, caps each release asset a
 1. Check for `models/Qwen3-VL-Embedding-2B/model.safetensors`.
 2. If missing, prompt the user, then download the assets listed in `manifest.json` and verify SHA-256.
 3. Put the 11 files in `models/Qwen3-VL-Embedding-2B/`; remove the temporary `*.part00N` files after concatenation.
-4. Continue with the existing TraceFS setup (`setup --models ...` for the Agent Skill, or place the folder next to `TraceFS.exe`).
+4. On machines without a usable Python environment, also download/extract the runtime from `runtime-manifest.json` and use `<runtime-dir>/python/python.exe` as `TRACEFS_VISUAL_PYTHON` (or add automatic discovery in the next TraceFS version).
+5. Continue with the existing TraceFS setup (`setup --models ...` for the Agent Skill, or place the folder next to `TraceFS.exe`).
 
-The manifest and license files are also mirrored in the repository root so the release tag is self-describing.
+The manifests and license files are also mirrored in the repository root so the release tag is self-describing.

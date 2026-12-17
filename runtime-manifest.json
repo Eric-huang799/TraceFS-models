@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "TraceFS visual runtime (Windows x64, CPU)",
+  "version": "1.0.0",
+  "platform": "win-amd64",
+  "release": {
+    "repository": "Eric-huang799/TraceFS-models",
+    "tag": "v1.0.0",
+    "base_url": "https://github.com/Eric-huang799/TraceFS-models/releases/download/v1.0.0"
+  },
+  "archive": {
+    "name": "tracefs-visual-runtime-win64-cpu-v1.0.0.zip",
+    "size": 154843482,
+    "sha256": "cdd34fd6388fefde993c9d0817ec5fa4298321893c51a9044af707e97afea128",
+    "unpacked_bytes": 542777950,
+    "unpacked_files": 7453
+  },
+  "layout": {
+    "python_exe": "python/python.exe",
+    "site_packages": "python/Lib/site-packages",
+    "metadata": "runtime.json",
+    "extract_hint": "extract this ZIP into an empty directory; pass <dir>/python/python.exe as TRACEFS_VISUAL_PYTHON"
+  },
+  "python": {
+    "version": "3.12.7",
+    "embedded": true,
+    "distribution": "python-3.12.7-embed-amd64.zip",
+    "distribution_sha256": "0d57bb6cb078b74d23dbfe91f77d6780d45bed328911609f1f7ee2ba1606bf44"
+  },
+  "packages": {
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "transformers": "4.57.6",
+    "numpy": "2.4.6",
+    "Pillow": "11.3.0",
+    "tokenizers": "0.22.2",
+    "huggingface_hub": "0.36.2",
+    "safetensors": "0.8.0",
+    "sympy": "1.14.0",
+    "networkx": "3.7",
+    "fsspec": "2026.9.0",
+    "requests": "2.34.2"
+  },
+  "verified": {
+    "os": "Windows 11 x64",
+    "device": "cpu",
+    "model": "Qwen3-VL-Embedding-2B (revision 9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda)",
+    "vector_dim": 2048,
+    "load_seconds": 10.7,
+    "image_encode_seconds": 0.76,
+    "text_encode_seconds": 0.18,
+    "notes": "Measured from an extracted copy of this ZIP with the model on the same machine; timings are indicative only."
+  },
+  "notes": [
+    "No conda, pip, or system Python is needed at runtime. The ZIP contains an embedded CPython and all packages.",
+    "CPU-only PyTorch. It works without a GPU; CUDA users can still use it with slower CPU inference.",
+    "Use with TraceFS by setting TRACEFS_VISUAL_PYTHON to <extract-dir>/python/python.exe.",
+    "The model weights are a separate download (manifest.json). Both are required for visual search.",
+    "Delete the ZIP after extraction; the extracted directory is the runtime."
+  ]
+}
