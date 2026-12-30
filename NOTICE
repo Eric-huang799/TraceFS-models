@@ -6,7 +6,11 @@ Qwen/Qwen3-VL-Embedding-2B, provided by the Qwen team at Alibaba Group.
 
 Upstream: https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B
 Pinned revision: 9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda
-License: Apache License 2.0 (see LICENSE)
+Weights license: Apache License 2.0 (upstream Qwen license; the mirrored
+weights remain under Apache 2.0, not under the repository LICENSE below).
+
+Repository files other than the mirrored weights are licensed under the
+MIT + NO CLAUDE License (MITNC-1.0) — see LICENSE.
 
 This repository is an independent distribution mirror for TraceFS. It is not
 affiliated with or endorsed by the Qwen team or Alibaba Group. Only the 11
